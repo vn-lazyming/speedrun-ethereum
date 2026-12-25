@@ -37,7 +37,7 @@ export default deployScript(
 
     // Testnet ETH is scarce, so a live pool starts with much less ETH than a local one.
     const isLocal = name === "default" || name === "localhost" || name === "hardhat";
-    const initialEth = parseEther(isLocal ? "5" : "0.02");
+    const initialEth = parseEther(isLocal ? "5" : "0.002");
 
     console.log("Approving DEX (" + dex.address + ") to take Balloons from main account...");
     await execute(balloons, { functionName: "approve", args: [dex.address, parseEther("5")], account: deployer });

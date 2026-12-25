@@ -19,11 +19,13 @@ export default deployScript(
       args: [],
     });
 
+    // Testnet ETH is scarce, so the live game starts with a smaller prize pool.
+    const isLocal = env.name === "default" || env.name === "localhost" || env.name === "hardhat";
     // env.deploy ignores `value`; fund the contract separately (DiceGame has receive())
     await env.tx({
       account: deployer,
       to: diceGame.address,
-      value: parseEther("0.05"),
+      value: parseEther(isLocal ? "0.05" : "0.005"),
     });
 
     console.log("Deployed Dice Game Contract Address", diceGame.address);

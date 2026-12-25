@@ -18,7 +18,7 @@ export const DEFAULT_ALCHEMY_API_KEY = "alch_POFG1pxL3l8M1WB7WHNS-";
 const scaffoldConfig = {
   // The networks on which your DApp is live
   targetNetworks: [
-    chains.hardhat
+    chains.sepolia
   ],
   // The interval (in ms) at which your front-end polls the RPC servers for new data.
   // It also sets how often a contract that was not found is checked again, on every network.
